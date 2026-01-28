@@ -1,18 +1,23 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Home from "../pages/Home";
 import Produtos from "../pages/Produtos";
-import Header from "../components/Header";
+import PageLayout from "../layouts/PageLayout";
+import Notfound from "../pages/Notfound";
+import Produto from "../pages/Produto";
+
 
 const Paths = () => {
     return ( 
         <>
             <BrowserRouter>
-                <Header />
                 <Routes>
-                    <Route path="/" element={<Home />}/>
-                    <Route path="/produtos" element={<Produtos />}/>
+                     <Route path="/" element={<PageLayout />}>
+                        <Route  element={<Home />}/>
+                        <Route path="/produtos" element={<Produtos />}/>
+                        <Route path="/produto/:id/:nome" element={<Produto />}/>
+                    </Route>
+                    <Route path="*" element={<Notfound />} />
                 </Routes>
-
             </BrowserRouter>
         </>
      );
